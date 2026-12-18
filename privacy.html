@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Hive Lite Class Playlist</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+      --accent: #1a73e8;
+      --accent-soft: #e8f0fe;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 780px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 1px 3px rgba(60, 64, 67, 0.08);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+    .updated {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin-top: 28px;
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li {
+      font-size: 15px;
+      color: #3c4043;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    code {
+      background: #f1f3f4;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .highlight {
+      background: #f8f9fa;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 4px;
+      margin: 18px 0;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 24px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      .card { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <span class="badge">Hive Lite by Rally</span>
+      <h1>Privacy Policy</h1>
+      <p class="updated">Last updated: December 18, 2026</p>
+
+      <div class="highlight">
+        <strong>Short version:</strong> Hive Lite is built for zero student PII on external servers. Student names and PINs stay strictly inside the teacher's own Google Sheet. Students do not create accounts or sign in with Google.
+      </div>
+
+      <h2>1. What Data Is Stored &amp; Where</h2>
+      <ul>
+        <li><strong>Inside the teacher's Google Sheet (private to the teacher):</strong> Student names entered in the <code>Roster</code> tab, randomly generated 5-digit PINs, weekly submission/vote counters, and the full <code>Playlist_Queue</code> log.</li>
+        <li><strong>On the Hive Lite Cloud Run relay (ephemeral/sanitized):</strong> Only anonymous YouTube search queries and the sanitized approved track list (YouTube video ID, song title, channel name, duration in seconds, and net vote score). No student names, emails, or PINs are transmitted to the relay.</li>
+        <li><strong>Browser storage:</strong> The student and teacher portals may temporarily keep the current session configuration or playback position locally in the browser to support resuming playback after a reload.</li>
+      </ul>
+
+      <h2>2. Google OAuth Scopes Used</h2>
+      <p>Hive Lite requests only the Google Workspace permissions required to operate inside the teacher's active spreadsheet:</p>
+      <ul>
+        <li><code>spreadsheets.currentonly</code> — Creates, formats, and updates <code>Roster</code>, <code>Playlist_Queue</code>, and <code>Playlist_Settings</code> in the active spreadsheet only.</li>
+        <li><code>forms</code> — Creates a single companion Google Form bridge linked to the active spreadsheet so students can submit anonymous PIN-based song requests and votes.</li>
+        <li><code>script.scriptapp</code> — Installs an <code>onFormSubmit</code> trigger on the active spreadsheet to validate incoming form submissions automatically.</li>
+        <li><code>script.container.ui</code> — Renders the add-on sidebar and status notifications inside Google Sheets.</li>
+        <li><code>script.external_request</code> — Sends sanitized approved queue updates to and reads feed status from the Hive Lite Cloud Run relay.</li>
+      </ul>
+
+      <h2>3. Student Privacy &amp; No Selling/Sharing</h2>
+      <p>Hive Lite does not collect student email addresses, does not require student Google logins, does not serve third-party ads, and does not sell, rent, or transfer user data to data brokers or third parties. Information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+      <h2>4. Data Retention &amp; Deletion</h2>
+      <p>Teachers maintain full ownership and control over their Google Sheet and companion Google Form. Deleting the spreadsheet and companion Form removes all classroom roster and queue records immediately. Teachers can also revoke add-on access at any time from their <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Account Permissions</a> page.</p>
+
+      <h2>5. Contact</h2>
+      <p>If you have questions about this Privacy Policy or Hive Lite Class Playlist, please contact the developer via the project repository at <a href="https://github.com/cherzek/hive-lite" target="_blank" rel="noopener">github.com/cherzek/hive-lite</a>.</p>
+    </div>
+    <footer>Hive Lite Class Playlist &bull; Privacy-first classroom tools</footer>
+  </div>
+</body>
+</html>
