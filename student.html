@@ -344,26 +344,44 @@
       const resultsEl = document.getElementById('searchResults');
       if (!qRaw || !cfg || !cfg.searchUrl) return;
 
-      const suffix = cfg.searchSuffix ? ` ${cfg.searchSuffix}` : '';
+      const suffix = String(cfg.searchSuffix || '').trim();
       resultsEl.innerHTML = '<li class="empty">Searching…</li>';
 
-      try {
-        const url = `${cfg.searchUrl}?q=${encodeURIComponent(qRaw + suffix)}`;
-        const resp = await fetch(url);
+      const fetchMatches = async (queryText) => {
+        const sep = cfg.searchUrl.includes('?') ? '&' : '?';
+        const url = `${cfg.searchUrl}${sep}q=${encodeURIComponent(queryText)}`;
+        const resp = await fetch(url, { cache: 'no-store' });
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         const data = await resp.json();
-        const items = Array.isArray(data.items) ? data.items : (Array.isArray(data) ? data : []);
+        console.debug('[Hive Search]', url, data);
 
-        if (items.length === 0) {
+        if (Array.isArray(data)) return data;
+        return data.items || data.results || data.videos || data.tracks || [];
+      };
+
+      try {
+        let items = await fetchMatches(suffix ? `${qRaw} ${suffix}` : qRaw);
+        if ((!items || items.length === 0) && suffix) {
+          items = await fetchMatches(qRaw);
+        }
+
+        const normalized = (items || []).map(item => ({
+          videoId: item.videoId || item.id?.videoId || item.id || '',
+          title: item.title || item.snippet?.title || 'Untitled',
+          channel: item.channel || item.channelTitle || item.snippet?.channelTitle || '',
+          durationSec: Number(item.durationSec ?? item.duration ?? 0)
+        })).filter(item => item.videoId);
+
+        if (normalized.length === 0) {
           resultsEl.innerHTML = '<li class="empty">No results found.</li>';
           return;
         }
 
-        resultsEl.innerHTML = items.map(item => `
+        resultsEl.innerHTML = normalized.map(item => `
           <li class="item">
             <div class="item-info">
               <div class="item-title">${escapeHtml(item.title)}</div>
-              <div class="item-meta">${escapeHtml(item.channel || '')} &bull; ${formatDuration(item.durationSec)}</div>
+              <div class="item-meta">${escapeHtml(item.channel)} &bull; ${formatDuration(item.durationSec)}</div>
             </div>
             <button class="btn-green" type="button" onclick='submitSong(${JSON.stringify(item).replace(/'/g, "&apos;")})'>Add</button>
           </li>
