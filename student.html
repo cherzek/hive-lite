@@ -3,527 +3,508 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hive Lite — Class Playlist</title>
+  <title>Hive Lite — Student Playlist</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f8f9fa;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --blue: #4285f4;
-      --green: #34a853;
-      --red: #ea4335;
-      --border: #e2e8f0;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+      --blue: #1a73e8;
+      --blue-soft: #e8f0fe;
+      --green: #1e8e3e;
+      --green-soft: #e6f4ea;
+      --red: #d93025;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .wrap { max-width: 680px; margin: 0 auto; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 720px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px; margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(60, 64, 67, 0.08);
+      margin-bottom: 16px;
     }
-    h1, h2 { margin: 0 0 10px; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
-    input, button {
-      border-radius: 10px; border: 1px solid var(--border);
-      padding: 11px 14px; font-size: 16px;
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    input { flex: 1; min-width: 150px; }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-left img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .pin-pill {
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-soft);
+      color: var(--blue);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .banner {
+      display: none;
+      background: var(--blue-soft);
+      border: 1px solid #aecbfa;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .banner-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    input[type="text"],
+    input[type="password"] {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
     button {
-      background: var(--blue); color: #fff; border: none;
-      font-weight: 600; cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      cursor: pointer;
+      white-space: nowrap;
     }
-    button.secondary { background: #e2e8f0; color: var(--text); }
-    button.green { background: var(--green); }
-    button.red { background: var(--red); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 13px; }
-    .badge {
-      background: #eff6ff; color: #1d4ed8; padding: 5px 10px;
-      border-radius: 999px; font-weight: 600;
+    button:hover { opacity: 0.92; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-ghost { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
     }
-    .song {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border);
+    .list {
+      list-style: none;
+      margin: 12px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
-    .song:last-child { border-bottom: none; }
-    .song-title { font-weight: 700; }
-    .song-meta { font-size: 13px; color: var(--muted); }
-    .score { font-weight: 800; min-width: 34px; text-align: center; font-size: 17px; }
-    .msg { margin-top: 10px; font-size: 14px; font-weight: 600; color: #1d4ed8; }
-    .err { color: var(--red); }
-    .hidden { display: none; }
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .item-info { min-width: 0; flex: 1; }
+    .item-title {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .toast {
+      display: none;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-weight: 600;
+    }
+    .toast.err {
+      background: #fce8e6;
+      color: var(--red);
+    }
+    .caps {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .empty {
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+      padding: 12px 0;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="container">
+    <!-- Copy / Bookmark Updated Magic Link Banner -->
+    <div id="magicLinkBanner" class="banner">
+      <div class="brand">
+        <strong style="color:#1967d2; font-size:14px;">Save your personal playlist link</strong>
+        <span style="font-size:12px; color:#5f6368;">Bookmark this URL (Ctrl/Cmd+D)</span>
+      </div>
+      <p style="margin:6px 0 0; font-size:13px; color:#3c4043;">
+        Your starter link is now retired. Use this updated link with your new PIN to return anytime:
+      </p>
+      <div class="banner-row">
+        <input id="updatedMagicLinkInput" type="text" readonly style="font-size:12px;" />
+        <button id="copyMagicLinkBtn" class="btn-primary" type="button" onclick="copyUpdatedMagicLink()">Copy Link</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <!-- Header -->
     <div class="card">
-      <h1>Hive Lite — Class Playlist</h1>
-      <div class="song-meta">Zero student accounts or personal data retained. Vote or add tracks using your 5-digit PIN.</div>
-      <div id="statusBar" class="badges hidden"></div>
-    </div>
-
-    <div id="loginCard" class="card">
-      <h2>Join Class Playlist</h2>
-      <div id="manualConfigBox" class="row" style="margin-bottom:10px;">
-        <input id="cfgInput" type="text" placeholder="Paste Class Config Code (from teacher)" />
-      </div>
-      <div class="row">
-        <input id="pinInput" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="5-digit PIN" />
-        <button id="joinBtn" onclick="joinSession()">Enter</button>
-      </div>
-      <div id="loginMsg" class="msg"></div>
-    </div>
-
-    <div id="claimCard" class="card hidden">
-      <h2>Claim Your Personal 5-Digit PIN</h2>
-      <div class="song-meta" style="margin-bottom:10px;">
-        First time using your starter link? Choose a new 5-digit PIN for future logins. Your starter link will retire once saved.
-      </div>
-      <div class="row">
-        <input id="newPinInput" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="New 5-digit PIN" />
-        <button class="green" onclick="claimPin()">Save PIN</button>
-      </div>
-      <div id="claimMsg" class="msg"></div>
-    </div>
-
-    <div id="appSection" class="hidden">
-      <div class="card">
-        <h2>Add a Song</h2>
-        <div class="row">
-          <input id="searchInput" type="text" placeholder="Search song or artist..." onkeydown="if(event.key==='Enter') searchSongs()" />
-          <button onclick="searchSongs()">Search</button>
+      <div class="brand">
+        <div class="brand-left">
+          <img src="https://cherzek.github.io/hive-lite/icon-128.png" alt="Hive Lite" />
+          <div>
+            <h1>Hive Lite Class Playlist</h1>
+            <div class="subtitle">Request clean songs &amp; vote up the class queue</div>
+          </div>
         </div>
-        <div id="searchMsg" class="msg"></div>
-        <div id="searchResults"></div>
+        <span class="pin-pill" id="pinPill">PIN: —</span>
       </div>
+      <div class="caps" id="capsSummary"></div>
+    </div>
 
-      <div class="card">
-        <div class="row" style="justify-content:space-between; align-items:center;">
-          <h2>Live Class Queue</h2>
-          <button class="secondary" onclick="refreshQueue()">Refresh</button>
-        </div>
-        <div id="queueList"></div>
+    <!-- PIN Claim Card (shown only for starter links with claim=1) -->
+    <div class="card" id="claimCard" style="display:none;">
+      <strong style="font-size:15px;">Claim your personal 5-digit PIN</strong>
+      <p class="subtitle" style="margin:4px 0 10px;">
+        Choose a private 5-digit PIN only you know. This retires your starter link and generates your personal return link.
+      </p>
+      <div class="row">
+        <input id="newPinInput" type="text" maxlength="5" inputmode="numeric" placeholder="Enter new 5-digit PIN" />
+        <button id="claimPinBtn" class="btn-green" type="button">Claim PIN</button>
       </div>
+    </div>
+
+    <!-- Search & Submit Card -->
+    <div class="card" id="searchCard">
+      <strong style="font-size:15px;">Search YouTube</strong>
+      <div class="row" style="margin-top:8px;">
+        <input id="searchInput" type="text" placeholder="Song title or artist…" />
+        <button id="searchBtn" class="btn-primary" type="button">Search</button>
+      </div>
+      <ul class="list" id="searchResults"></ul>
+    </div>
+
+    <!-- Queue Card -->
+    <div class="card">
+      <div class="brand">
+        <strong style="font-size:15px;">Current Approved Queue</strong>
+        <button class="btn-ghost" id="refreshQueueBtn" type="button" style="padding:6px 10px; font-size:12px;">Refresh</button>
+      </div>
+      <ul class="list" id="queueList">
+        <li class="empty">Loading queue…</li>
+      </ul>
     </div>
   </div>
 
+  <!-- Hidden form bridge target -->
+  <iframe name="hiveStudentFrame" style="display:none;"></iframe>
+  <form id="hiveStudentForm" method="POST" target="hiveStudentFrame" style="display:none;"></form>
+
   <script>
-    const STORAGE_KEY = 'hive_lite_student_v2';
+    let cfg = null;
+    let activePin = '';
+    let isClaimMode = false;
 
-    function getIsoWeekKey(date = new Date()) {
-      const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-      const dayNum = d.getUTCDay() || 7;
-      d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-      const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-      const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-      return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+    function decodeCfg(raw) {
+      const b64 = raw.trim().replace(/-/g, '+').replace(/_/g, '/');
+      const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+      return JSON.parse(atob(padded));
     }
 
-    let state = {
-      cfgRaw: '',
-      bridge: null,
-      pin: '',
-      pinClaimed: false,
-      usedSubs: 0,
-      usedVotes: 0,
-      weekKey: getIsoWeekKey(),
-      approved: [],
-      myVotes: {}
-    };
-
-    function getWeeklySubCap() {
-      if (!state.bridge) return 1;
-      return Math.max(0, Number(state.bridge.maxWeeklySubs ?? state.bridge.maxSubs ?? 1));
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = isError ? 'toast err' : 'toast';
+      el.style.display = 'block';
+      setTimeout(() => { el.style.display = 'none'; }, 4000);
     }
 
-    function getWeeklyVoteCap() {
-      if (!state.bridge) return 3;
-      return Math.max(0, Number(state.bridge.maxWeeklyVotes ?? state.bridge.maxVotes ?? 3));
-    }
-
-    function ensureCurrentWeekState() {
-      const currentWeek = getIsoWeekKey();
-      if (state.weekKey !== currentWeek) {
-        state.weekKey = currentWeek;
-        state.usedSubs = 0;
-        state.usedVotes = 0;
-        state.myVotes = {};
-        saveLocal();
-      }
-    }
-
-    function decodeBridgeConfig(raw) {
-      if (!raw) return null;
-      try {
-        const trimmed = raw.trim();
-        let jsonStr = '';
-        if (trimmed.startsWith('{')) {
-          jsonStr = trimmed;
-        } else {
-          const norm = trimmed.replace(/-/g, '+').replace(/_/g, '/');
-          const padded = norm + '='.repeat((4 - (norm.length % 4)) % 4);
-          jsonStr = atob(padded);
-        }
-        const parsed = JSON.parse(jsonStr);
-        if (!parsed.formActionUrl || !parsed.entries || !parsed.entries.pin) return null;
-        return parsed;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function initFromUrlAndStorage() {
+    function showUpdatedMagicLinkBanner(pinToSave) {
       const params = new URLSearchParams(window.location.search);
-      const urlCfg = params.get('cfg');
-      const urlPin = params.get('p');
-      const isStarterLink = params.get('claim') === '1' || Boolean(urlPin);
+      const rawCfg = params.get('cfg') || '';
+      if (!rawCfg || !pinToSave) return;
 
-      let saved = {};
-      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch (e) {}
+      const base = window.location.origin + window.location.pathname;
+      const updatedUrl = `${base}?mod=hive&cfg=${encodeURIComponent(rawCfg)}&p=${encodeURIComponent(pinToSave)}&claim=0`;
 
-      const currentWeek = getIsoWeekKey();
-      if (saved.weekKey === currentWeek) {
-        state.usedSubs = Number(saved.usedSubs || 0);
-        state.usedVotes = Number(saved.usedVotes || 0);
-        state.myVotes = saved.myVotes || {};
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState({}, '', updatedUrl);
       }
-      state.weekKey = currentWeek;
 
-      state.cfgRaw = (urlCfg || saved.cfgRaw || '').trim();
-      state.bridge = decodeBridgeConfig(state.cfgRaw);
-      state.pin = (urlPin || saved.pin || '').trim();
-      state.pinClaimed = urlPin ? false : Boolean(saved.pinClaimed);
-
-      if (state.cfgRaw) {
-        document.getElementById('cfgInput').value = state.cfgRaw;
-        if (state.bridge) document.getElementById('manualConfigBox').classList.add('hidden');
-      }
-      if (state.pin) document.getElementById('pinInput').value = state.pin;
-
-      if (state.bridge && /^\d{5}$/.test(state.pin)) {
-        joinSession(isStarterLink && !state.pinClaimed);
-      }
+      document.getElementById('updatedMagicLinkInput').value = updatedUrl;
+      document.getElementById('magicLinkBanner').style.display = 'block';
     }
 
-    function saveLocal() {
+    async function copyUpdatedMagicLink() {
+      const input = document.getElementById('updatedMagicLinkInput');
+      const btn = document.getElementById('copyMagicLinkBtn');
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          cfgRaw: state.cfgRaw,
-          pin: state.pin,
-          pinClaimed: state.pinClaimed,
-          weekKey: state.weekKey,
-          usedSubs: state.usedSubs,
-          usedVotes: state.usedVotes,
-          myVotes: state.myVotes
-        }));
-      } catch (e) {}
-    }
-
-    async function postToFormBridge({ pin, action, videoId, title = '', channel = '', durationSec = '' }) {
-      const b = state.bridge;
-      if (!b || !b.formActionUrl) throw new Error('Class Form bridge is not configured.');
-
-      const formData = new URLSearchParams();
-      formData.append(b.entries.pin, pin);
-      formData.append(b.entries.action, action);
-      formData.append(b.entries.videoId, videoId);
-      if (b.entries.title && title !== '') formData.append(b.entries.title, String(title));
-      if (b.entries.channel && channel !== '') formData.append(b.entries.channel, String(channel));
-      if (b.entries.duration && durationSec !== '') formData.append(b.entries.duration, String(durationSec));
-
-      await fetch(b.formActionUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        body: formData.toString()
-      });
-    }
-
-    async function joinSession(needsClaim = false) {
-      ensureCurrentWeekState();
-      const rawCfg = document.getElementById('cfgInput').value.trim();
-      const pin = document.getElementById('pinInput').value.trim();
-      const msgEl = document.getElementById('loginMsg');
-
-      const bridge = decodeBridgeConfig(rawCfg);
-      if (!bridge) {
-        msgEl.textContent = 'Invalid or missing Class Config Code.';
-        msgEl.className = 'msg err';
-        return;
-      }
-      if (!/^\d{5}$/.test(pin)) {
-        msgEl.textContent = 'Enter a valid 5-digit PIN.';
-        msgEl.className = 'msg err';
-        return;
-      }
-
-      state.cfgRaw = rawCfg;
-      state.bridge = bridge;
-      state.pin = pin;
-
-      msgEl.textContent = 'Connecting to class playlist...';
-      msgEl.className = 'msg';
-      try {
-        await postToFormBridge({ pin, action: 'session_ping', videoId: 'LOGIN' });
+        await navigator.clipboard.writeText(input.value);
       } catch (e) {
-        msgEl.textContent = e.message;
-        msgEl.className = 'msg err';
-        return;
+        input.select();
+        document.execCommand('copy');
       }
-
-      saveLocal();
-      document.getElementById('loginCard').classList.add('hidden');
-
-      if (needsClaim && !state.pinClaimed) {
-        document.getElementById('claimCard').classList.remove('hidden');
-      } else {
-        state.pinClaimed = true;
-        saveLocal();
-        document.getElementById('claimCard').classList.add('hidden');
-        document.getElementById('appSection').classList.remove('hidden');
-        await refreshQueue();
-      }
-      renderBadges();
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      btn.style.background = '#1e8e3e';
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.style.background = '#1a73e8';
+      }, 2000);
     }
 
-    async function claimPin() {
-      const newPin = document.getElementById('newPinInput').value.trim();
-      const claimMsg = document.getElementById('claimMsg');
-      if (!/^\d{5}$/.test(newPin)) {
-        claimMsg.textContent = 'New PIN must be 5 digits.';
-        claimMsg.className = 'msg err';
-        return;
+    function submitBridgeForm(payload) {
+      if (!cfg || !cfg.formActionUrl || !cfg.entries) {
+        showToast('Missing classroom configuration link.', true);
+        return false;
       }
-      if (newPin === state.pin) {
-        claimMsg.textContent = 'Choose a new 5-digit PIN different from your starter PIN.';
-        claimMsg.className = 'msg err';
-        return;
-      }
+      const form = document.getElementById('hiveStudentForm');
+      form.action = cfg.formActionUrl;
+      form.innerHTML = '';
 
-      claimMsg.textContent = 'Saving personal PIN...';
-      claimMsg.className = 'msg';
-
-      try {
-        await postToFormBridge({
-          pin: state.pin,
-          action: 'claim_pin',
-          videoId: 'CLAIM_PIN',
-          title: newPin
-        });
-
-        state.pin = newPin;
-        state.pinClaimed = true;
-        saveLocal();
-
-        const cleanUrl = new URL(window.location.href);
-        cleanUrl.searchParams.delete('p');
-        cleanUrl.searchParams.delete('claim');
-        window.history.replaceState({}, '', cleanUrl.toString());
-
-        document.getElementById('claimCard').classList.add('hidden');
-        document.getElementById('appSection').classList.remove('hidden');
-        renderBadges();
-        await refreshQueue();
-      } catch (err) {
-        claimMsg.textContent = err.message;
-        claimMsg.className = 'msg err';
-      }
-    }
-
-    function renderBadges() {
-      ensureCurrentWeekState();
-      const bar = document.getElementById('statusBar');
-      if (!state.bridge) return;
-      const maxSubs = getWeeklySubCap();
-      const maxVotes = getWeeklyVoteCap();
-      const allowDown = state.bridge.allowDownvotes === true;
-      const voteLabel = allowDown ? 'Votes Left (Up/Down Pool)' : 'Upvotes Left This Week';
-
-      bar.classList.remove('hidden');
-      bar.innerHTML = `
-        <span class="badge">PIN: ${state.pin}</span>
-        <span class="badge">Songs Left This Week: ${Math.max(0, maxSubs - state.usedSubs)}/${maxSubs}</span>
-        <span class="badge">${voteLabel}: ${Math.max(0, maxVotes - state.usedVotes)}/${maxVotes}</span>
-      `;
-    }
-
-    async function refreshQueue() {
-      if (!state.bridge || !state.bridge.feedUrl) {
-        renderQueue();
-        return;
-      }
-      try {
-        const res = await fetch(state.bridge.feedUrl);
-        const data = await res.json();
-        if (data && Array.isArray(data.approved)) {
-          state.approved = data.approved;
-        }
-      } catch (e) {}
-      renderQueue();
-    }
-
-    function renderQueue() {
-      const el = document.getElementById('queueList');
-      if (!state.approved.length) {
-        el.innerHTML = '<div class="song-meta">Search above to submit a song to the class queue!</div>';
-        return;
-      }
-      const allowDown = state.bridge ? state.bridge.allowDownvotes === true : false;
-      el.innerHTML = state.approved.map(item => {
-        const myVote = Number(state.myVotes[item.videoId] || 0);
-        return `
-          <div class="song">
-            <div>
-              <div class="song-title">${escapeHtml(item.title)}</div>
-              <div class="song-meta">${escapeHtml(item.channel)} • ${formatSec(item.durationSec)}</div>
-            </div>
-            <div class="row" style="align-items:center; gap:6px;">
-              <button class="${myVote === 1 ? 'green' : 'secondary'}" onclick="castVote('${item.videoId}', 1)">▲</button>
-              <span class="score">${item.netScore}</span>
-              ${allowDown ? `<button class="${myVote === -1 ? 'red' : 'secondary'}" onclick="castVote('${item.videoId}', -1)">▼</button>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function castVote(videoId, dir) {
-      ensureCurrentWeekState();
-      const allowDown = state.bridge ? state.bridge.allowDownvotes === true : false;
-      if (dir === -1 && !allowDown) return;
-
-      const prevVote = Number(state.myVotes[videoId] || 0);
-      const nextVote = prevVote === dir ? 0 : dir;
-      const poolDelta = (prevVote === 0 && nextVote !== 0) ? 1
-        : (prevVote !== 0 && nextVote === 0) ? -1
-        : 0;
-
-      const maxVotes = getWeeklyVoteCap();
-      if (poolDelta > 0 && state.usedVotes >= maxVotes) {
-        alert(`Weekly vote limit reached (${maxVotes}/${maxVotes} this week).`);
-        return;
-      }
-
-      const actionStr = dir === -1 ? 'vote_down' : 'vote_up';
-      await postToFormBridge({
-        pin: state.pin,
-        action: actionStr,
-        videoId
+      const fields = {
+        [cfg.entries.pin]: payload.pin,
+        [cfg.entries.action]: payload.action,
+        [cfg.entries.videoId]: payload.videoId || '0',
+        [cfg.entries.title]: payload.title || '',
+        [cfg.entries.channel]: payload.channel || '',
+        [cfg.entries.duration]: payload.durationSec || 0
+      };
+      Object.entries(fields).forEach(([k, v]) => {
+        if (!k) return;
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = k;
+        input.value = String(v);
+        form.appendChild(input);
       });
-
-      state.usedVotes = Math.max(0, state.usedVotes + poolDelta);
-      if (nextVote === 0) delete state.myVotes[videoId];
-      else state.myVotes[videoId] = nextVote;
-
-      const target = state.approved.find(s => s.videoId === videoId);
-      if (target) target.netScore += (nextVote - prevVote);
-
-      saveLocal();
-      renderBadges();
-      renderQueue();
+      form.submit();
+      return true;
     }
 
-    async function searchSongs() {
-      const q = document.getElementById('searchInput').value.trim();
-      const msg = document.getElementById('searchMsg');
-      const out = document.getElementById('searchResults');
-      if (!q) return;
-
-      if (!state.bridge || !state.bridge.searchUrl) {
-        msg.textContent = 'Search endpoint URL not set in Class Config.';
-        msg.className = 'msg err';
-        return;
-      }
-
-      msg.textContent = 'Searching clean music...';
-      msg.className = 'msg';
-      out.innerHTML = '';
-
-      try {
-        const suffixParam = state.bridge.searchSuffix !== undefined ? `&suffix=${encodeURIComponent(state.bridge.searchSuffix)}` : '';
-        const maxSecParam = state.bridge.maxDurationSec ? `&maxSec=${encodeURIComponent(state.bridge.maxDurationSec)}` : '';
-        const res = await fetch(`${state.bridge.searchUrl}?q=${encodeURIComponent(q)}${suffixParam}${maxSecParam}`);
-        const data = await res.json();
-        const results = data.results || [];
-        if (!results.length) {
-          msg.textContent = 'No clean tracks within length limit matched.';
-          return;
-        }
-        msg.textContent = '';
-        out.innerHTML = results.map(v => `
-          <div class="song">
-            <div>
-              <div class="song-title">${escapeHtml(v.title)}</div>
-              <div class="song-meta">${escapeHtml(v.channel)} • ${formatSec(v.durationSec)}</div>
-            </div>
-            <button onclick='submitTrack(${JSON.stringify(v)})'>Add</button>
-          </div>
-        `).join('');
-      } catch (err) {
-        msg.textContent = 'Search failed: ' + err.message;
-        msg.className = 'msg err';
-      }
-    }
-
-    async function submitTrack(track) {
-      ensureCurrentWeekState();
-      const msg = document.getElementById('searchMsg');
-      const maxSubs = getWeeklySubCap();
-
-      if (state.usedSubs >= maxSubs) {
-        msg.textContent = `Weekly song submission limit reached (${maxSubs}/${maxSubs} this week).`;
-        msg.className = 'msg err';
-        return;
-      }
-
-      await postToFormBridge({
-        pin: state.pin,
-        action: 'submit_song',
-        videoId: track.videoId,
-        title: track.title,
-        channel: track.channel,
-        durationSec: track.durationSec
-      });
-
-      state.usedSubs += 1;
-      state.myVotes[track.videoId] = 1;
-
-      if (!state.bridge.approvalGate) {
-        state.approved.unshift({
-          videoId: track.videoId,
-          title: track.title,
-          channel: track.channel,
-          durationSec: track.durationSec,
-          netScore: 1
-        });
-      }
-
-      saveLocal();
-      renderBadges();
-      renderQueue();
-      document.getElementById('searchResults').innerHTML = '';
-      msg.textContent = state.bridge.approvalGate
-        ? 'Submitted to teacher approval queue!'
-        : 'Added to the live class queue!';
-      msg.className = 'msg';
-    }
-
-    function formatSec(sec) {
-      const s = Number(sec || 0);
-      const m = Math.floor(s / 60);
-      const rem = s % 60;
-      return `${m}:${String(rem).padStart(2, '0')}`;
+    function formatDuration(sec) {
+      const s = Math.max(0, Number(sec || 0));
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    initFromUrlAndStorage();
+    async function runSearch() {
+      const qRaw = document.getElementById('searchInput').value.trim();
+      const resultsEl = document.getElementById('searchResults');
+      if (!qRaw || !cfg || !cfg.searchUrl) return;
+
+      const suffix = cfg.searchSuffix ? ` ${cfg.searchSuffix}` : '';
+      resultsEl.innerHTML = '<li class="empty">Searching…</li>';
+
+      try {
+        const url = `${cfg.searchUrl}?q=${encodeURIComponent(qRaw + suffix)}`;
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        const items = Array.isArray(data.items) ? data.items : (Array.isArray(data) ? data : []);
+
+        if (items.length === 0) {
+          resultsEl.innerHTML = '<li class="empty">No results found.</li>';
+          return;
+        }
+
+        resultsEl.innerHTML = items.map(item => `
+          <li class="item">
+            <div class="item-info">
+              <div class="item-title">${escapeHtml(item.title)}</div>
+              <div class="item-meta">${escapeHtml(item.channel || '')} &bull; ${formatDuration(item.durationSec)}</div>
+            </div>
+            <button class="btn-green" type="button" onclick='submitSong(${JSON.stringify(item).replace(/'/g, "&apos;")})'>Add</button>
+          </li>
+        `).join('');
+      } catch (e) {
+        resultsEl.innerHTML = `<li class="empty">Search failed (${escapeHtml(e.message)}).</li>`;
+      }
+    }
+
+    function submitSong(item) {
+      if (!activePin) {
+        showToast('Open your personal magic link first.', true);
+        return;
+      }
+      if (cfg && cfg.maxDurationSec && Number(item.durationSec || 0) > Number(cfg.maxDurationSec)) {
+        showToast(`Track exceeds the ${cfg.maxDurationSec}s limit.`, true);
+        return;
+      }
+      const ok = submitBridgeForm({
+        pin: activePin,
+        action: 'submit_song',
+        videoId: item.videoId,
+        title: item.title,
+        channel: item.channel || '',
+        durationSec: item.durationSec || 0
+      });
+      if (ok) {
+        showToast(cfg.approvalGate ? 'Submitted for teacher approval!' : 'Song submitted! Refreshing queue…');
+        setTimeout(loadQueue, 2500);
+      }
+    }
+
+    function castVote(videoId, direction) {
+      if (!activePin) {
+        showToast('Open your personal magic link first.', true);
+        return;
+      }
+      const action = direction < 0 ? 'vote_down' : 'vote_up';
+      if (submitBridgeForm({ pin: activePin, action, videoId })) {
+        showToast('Vote sent! Refreshing queue…');
+        setTimeout(loadQueue, 2000);
+      }
+    }
+
+    async function loadQueue() {
+      const list = document.getElementById('queueList');
+      if (!cfg || !cfg.feedUrl) {
+        list.innerHTML = '<li class="empty">No classroom link loaded.</li>';
+        return;
+      }
+      try {
+        const resp = await fetch(cfg.feedUrl, { cache: 'no-store' });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        const tracks = Array.isArray(data.approved) ? data.approved : (Array.isArray(data) ? data : []);
+
+        if (tracks.length === 0) {
+          list.innerHTML = '<li class="empty">No approved songs yet. Be the first to add one!</li>';
+          return;
+        }
+
+        const showDown = Boolean(cfg.allowDownvotes);
+        list.innerHTML = tracks.map(t => `
+          <li class="item">
+            <div class="item-info">
+              <div class="item-title">${escapeHtml(t.title)}</div>
+              <div class="item-meta">${escapeHtml(t.channel || '')} &bull; Score: ${t.netScore}</div>
+            </div>
+            <button class="btn-ghost" type="button" onclick="castVote('${t.videoId}', 1)">▲</button>
+            ${showDown ? `<button class="btn-ghost" type="button" onclick="castVote('${t.videoId}', -1)">▼</button>` : ''}
+          </li>
+        `).join('');
+      } catch (e) {
+        list.innerHTML = `<li class="empty">Could not load queue (${escapeHtml(e.message)}).</li>`;
+      }
+    }
+
+    function init() {
+      const params = new URLSearchParams(window.location.search);
+      const rawCfg = params.get('cfg');
+      activePin = (params.get('p') || '').trim();
+      isClaimMode = params.get('claim') === '1';
+
+      if (rawCfg) {
+        try {
+          cfg = decodeCfg(rawCfg);
+        } catch (e) {
+          showToast('Invalid classroom link config.', true);
+          return;
+        }
+      }
+
+      document.getElementById('pinPill').textContent = activePin ? `PIN: ${activePin}` : 'PIN: Not set';
+      if (cfg) {
+        document.getElementById('capsSummary').textContent =
+          `Weekly caps: ${cfg.maxWeeklySubs ?? 1} song(s) • ${cfg.maxWeeklyVotes ?? 3} vote(s) • Max length: ${cfg.maxDurationSec ?? 300}s`;
+      }
+
+      if (isClaimMode && activePin) {
+        document.getElementById('claimCard').style.display = 'block';
+        document.getElementById('searchCard').style.display = 'none';
+      } else if (activePin) {
+        showUpdatedMagicLinkBanner(activePin);
+      }
+
+      document.getElementById('claimPinBtn').addEventListener('click', () => {
+        const newPin = document.getElementById('newPinInput').value.trim();
+        if (!/^\d{5}$/.test(newPin)) {
+          showToast('Please enter a valid 5-digit number.', true);
+          return;
+        }
+        if (newPin === activePin) {
+          showToast('Choose a different PIN than your starter PIN.', true);
+          return;
+        }
+        const ok = submitBridgeForm({
+          pin: activePin,
+          action: 'claim_pin',
+          videoId: 'claim',
+          title: newPin
+        });
+        if (ok) {
+          activePin = newPin;
+          document.getElementById('pinPill').textContent = `PIN: ${activePin}`;
+          document.getElementById('claimCard').style.display = 'none';
+          document.getElementById('searchCard').style.display = 'block';
+          showUpdatedMagicLinkBanner(activePin);
+          showToast('PIN claimed! Bookmark your updated link above.');
+        }
+      });
+
+      document.getElementById('searchBtn').addEventListener('click', runSearch);
+      document.getElementById('searchInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') runSearch();
+      });
+      document.getElementById('refreshQueueBtn').addEventListener('click', loadQueue);
+
+      loadQueue();
+    }
+
+    init();
   </script>
 </body>
 </html>
