@@ -3,489 +3,553 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hive Lite — Teacher Host</title>
+  <title>Hive Lite — Teacher Player</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f8f9fa;
       --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --blue: #4285f4;
-      --green: #34a853;
-      --red: #ea4335;
-      --border: #e2e8f0;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+      --blue: #1a73e8;
+      --blue-soft: #e8f0fe;
+      --green: #1e8e3e;
+      --green-soft: #e6f4ea;
+      --red: #d93025;
+      --red-soft: #fce8e6;
+      --amber: #f29900;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 18px; }
-    .wrap { max-width: 960px; margin: 0 auto; }
-    .topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
     }
-    .grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; }
-    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px; margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(60, 64, 67, 0.08);
+      margin-bottom: 16px;
     }
-    h1, h2, h3 { margin: 0 0 10px; }
-    .muted { color: var(--muted); font-size: 13px; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    input, button {
-      border-radius: 10px; border: 1px solid var(--border);
-      padding: 10px 14px; font-size: 14px;
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    input { flex: 1; min-width: 200px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .badge.offline {
+      background: #fef7e0;
+      color: var(--amber);
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
     button {
-      background: var(--blue); color: #fff; border: none;
-      font-weight: 600; cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
     }
-    button.secondary { background: #e2e8f0; color: var(--text); }
-    button.green { background: var(--green); }
-    button.red { background: var(--red); }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    .player-box {
-      position: relative; width: 100%; padding-bottom: 56.25%;
-      background: #0f172a; border-radius: 12px; overflow: hidden; margin-bottom: 12px;
+    button:hover { opacity: 0.92; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-danger { background: var(--red-soft); color: var(--red); border: 1px solid #f5c2c0; }
+    .btn-ghost { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .player-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
     }
-    .player-box iframe, .player-box #ytPlayer {
-      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    @media (max-width: 780px) {
+      .player-grid { grid-template-columns: 1fr; }
     }
-    .now-title { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .video-wrap iframe,
+    .video-wrap #ytPlayer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .now-playing {
+      margin-top: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .now-playing-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .now-playing-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .queue-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 420px;
+      overflow-y: auto;
+    }
     .queue-item {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
     }
-    .queue-item:last-child { border-bottom: none; }
     .queue-item.active {
-      background: #eff6ff; margin: 0 -10px; padding: 10px; border-radius: 10px;
+      border-color: var(--blue);
+      background: var(--blue-soft);
     }
-    .q-title { font-weight: 700; font-size: 14px; }
-    .q-meta { font-size: 12px; color: var(--muted); }
+    .q-info { min-width: 0; flex: 1; }
+    .q-title {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .q-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
     .score-pill {
-      background: #f1f5f9; color: var(--text); font-weight: 700;
-      padding: 4px 9px; border-radius: 999px; font-size: 12px;
+      background: #f1f3f4;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
-    .log-line { font-size: 12px; color: var(--muted); padding: 4px 0; border-bottom: 1px dashed var(--border); }
-    .log-line:last-child { border-bottom: none; }
-    .status { font-size: 13px; font-weight: 600; color: #1d4ed8; margin-top: 8px; }
-    .err { color: var(--red); }
+    details.advanced {
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    details.advanced summary {
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .cfg-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .cfg-row input {
+      flex: 1;
+      min-width: 220px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .empty {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 16px 0;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <div>
-        <h1>Hive Lite — Teacher Host</h1>
-        <div class="muted">De-identified queue playback • Saved resume position • Host moderation</div>
-      </div>
-      <div class="row">
-        <button class="secondary" onclick="refreshQueue()">Refresh Queue</button>
-        <button class="secondary" onclick="loadSampleQueue()">Load Sample Tracks</button>
-      </div>
-    </div>
-
+  <div class="container">
+    <!-- Clean Teacher Header -->
     <div class="card">
-      <div class="row">
-        <input id="cfgInput" type="text" placeholder="Optional: Paste base64 ?cfg= code or JSON config" />
-        <button onclick="applyConfigInput()">Apply Config</button>
+      <div class="header-row">
+        <div class="brand">
+          <img src="https://cherzek.github.io/hive-lite/icon-128.png" alt="Hive Lite" />
+          <div>
+            <h1>Hive Lite Teacher Player</h1>
+            <div class="subtitle" id="statusText">Loading queue…</div>
+          </div>
+        </div>
+        <div class="actions">
+          <span class="badge" id="syncBadge">Live</span>
+          <button class="btn-ghost" id="refreshBtn" type="button">Refresh Queue</button>
+          <button class="btn-primary" id="copyStudentPortalBtn" type="button">Copy Student Portal Link</button>
+        </div>
       </div>
-      <div id="topStatus" class="status">Ready.</div>
+
+      <!-- Collapsed Advanced Config Override -->
+      <details class="advanced">
+        <summary>Advanced: Paste Config Override</summary>
+        <div class="cfg-row">
+          <input id="cfgOverrideInput" type="text" placeholder="Paste base64 cfg string or JSON config…" />
+          <button class="btn-ghost" id="applyCfgBtn" type="button">Apply Config</button>
+        </div>
+      </details>
     </div>
 
-    <div class="grid">
-      <div>
-        <div class="card">
-          <div class="player-box">
-            <div id="ytPlayer"></div>
-          </div>
-          <div id="nowPlayingTitle" class="now-title">No track loaded</div>
-          <div id="nowPlayingMeta" class="muted" style="margin-bottom:12px;">Select or play an approved song from the queue.</div>
-          <div class="row">
-            <button class="green" id="playedBtn" onclick="markCurrentPlayed()" disabled>Mark Played</button>
-            <button class="red" id="blockBtn" onclick="blockCurrentTrack()" disabled>Block Track</button>
-            <button class="secondary" id="nextBtn" onclick="playNextInQueue()" disabled>Next Track</button>
-          </div>
-          <div id="resumeNote" class="muted" style="margin-top:10px;">Resume tracking: idle</div>
+    <!-- Main Player + Queue -->
+    <div class="player-grid">
+      <div class="card">
+        <div class="video-wrap">
+          <div id="ytPlayer"></div>
         </div>
-
-        <div class="card">
-          <h3>Host Action Log</h3>
-          <div id="actionLog"><div class="muted">No moderation actions yet.</div></div>
+        <div class="now-playing">
+          <div>
+            <p class="now-playing-title" id="nowTitle">No track selected</p>
+            <div class="now-playing-meta" id="nowMeta">Approved tracks will appear in the queue on the right.</div>
+          </div>
+          <div class="actions">
+            <button class="btn-green" id="markPlayedBtn" type="button" disabled>Mark Played &amp; Next</button>
+            <button class="btn-danger" id="blockTrackBtn" type="button" disabled>Block Track</button>
+          </div>
         </div>
       </div>
 
-      <div>
-        <div class="card">
-          <div class="row" style="justify-content:space-between; margin-bottom:6px;">
-            <h2 style="margin:0;">Approved Queue</h2>
-            <span id="queueCount" class="score-pill">0 songs</span>
-          </div>
-          <div class="muted" style="margin-bottom:10px;">Sorted by net score. Click Play on any track to load it.</div>
-          <div id="queueContainer"><div class="muted">Queue is empty.</div></div>
+      <div class="card">
+        <div class="header-row" style="margin-bottom:10px;">
+          <strong style="font-size:15px;">Approved Queue</strong>
+          <span class="subtitle" id="queueCount">0 tracks</span>
         </div>
+        <ul class="queue-list" id="queueList">
+          <li class="empty">Waiting for approved songs…</li>
+        </ul>
       </div>
     </div>
   </div>
 
+  <!-- Hidden form bridge target for host moderation -->
+  <iframe name="hiveHostFrame" style="display:none;"></iframe>
+  <form id="hiveHostForm" method="POST" target="hiveHostFrame" style="display:none;"></form>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
-    const STORAGE_PREFIX = 'hive_lite_teacher_v1';
-
-    let cfg = {
-      feedUrl: '',
-      formActionUrl: '',
-      entries: null,
-      hostKey: 'HOST',
-      resumePlayback: true
-    };
-
+    let cfg = null;
     let queue = [];
-    let currentVideoId = '';
+    let currentVideoId = null;
     let ytPlayer = null;
     let ytReady = false;
-    let pendingLoad = null;
-    let saveTimer = null;
-    let logs = [];
+    let pollTimer = null;
 
-    function getStorageKey() {
-      const scope = (cfg.feedUrl || 'default').slice(-32).replace(/[^a-zA-Z0-9_-]/g, '');
-      return `${STORAGE_PREFIX}_${scope || 'default'}`;
-    }
-
-    function loadSavedState() {
-      try {
-        return JSON.parse(localStorage.getItem(getStorageKey()) || '{}');
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function savePlaybackPosition(videoId, seconds) {
-      if (!videoId || !cfg.resumePlayback) return;
-      const sec = Math.max(0, Math.floor(Number(seconds) || 0));
-      const saved = loadSavedState();
-      saved.playback = { videoId, seconds: sec, savedAt: Date.now() };
-      try { localStorage.setItem(getStorageKey(), JSON.stringify(saved)); } catch (e) {}
-      document.getElementById('resumeNote').textContent =
-        `Saved position for ${videoId}: ${formatSec(sec)}`;
-    }
-
-    function getSavedPositionFor(videoId) {
-      if (!cfg.resumePlayback || !videoId) return 0;
-      const saved = loadSavedState();
-      if (saved.playback && saved.playback.videoId === videoId) {
-        return Math.max(0, Math.floor(Number(saved.playback.seconds) || 0));
-      }
-      return 0;
-    }
-
-    function clearSavedPositionFor(videoId) {
-      const saved = loadSavedState();
-      if (saved.playback && saved.playback.videoId === videoId) {
-        delete saved.playback;
-        try { localStorage.setItem(getStorageKey(), JSON.stringify(saved)); } catch (e) {}
-      }
-    }
-
-    function decodeConfig(raw) {
+    function decodeCfg(raw) {
       if (!raw) return null;
       const trimmed = raw.trim();
-      const jsonStr = trimmed.startsWith('{')
-        ? trimmed
-        : atob(trimmed.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (trimmed.length % 4)) % 4));
-      return JSON.parse(jsonStr);
+      if (trimmed.startsWith('{')) return JSON.parse(trimmed);
+      const b64 = trimmed.replace(/-/g, '+').replace(/_/g, '/');
+      const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+      return JSON.parse(atob(padded));
     }
 
-    function applyConfigInput() {
-      const raw = document.getElementById('cfgInput').value;
-      const statusEl = document.getElementById('topStatus');
-      try {
-        const parsed = decodeConfig(raw);
-        cfg = Object.assign({}, cfg, parsed, {
-          resumePlayback: parsed.resumePlayback !== false
-        });
-        statusEl.textContent = 'Config applied.';
-        statusEl.className = 'status';
-        refreshQueue();
-      } catch (err) {
-        statusEl.textContent = 'Invalid config: ' + err.message;
-        statusEl.className = 'status err';
-      }
+    function encodeCfg(obj) {
+      const json = JSON.stringify(obj);
+      return btoa(json).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
 
-    function initFromQuery() {
+    function loadInitialConfig() {
       const params = new URLSearchParams(window.location.search);
-      const qCfg = params.get('cfg');
-      if (qCfg) {
-        document.getElementById('cfgInput').value = qCfg;
+      const rawCfg = params.get('cfg');
+      if (rawCfg) {
         try {
-          const parsed = decodeConfig(qCfg);
-          cfg = Object.assign({}, cfg, parsed, {
-            resumePlayback: parsed.resumePlayback !== false
-          });
+          cfg = decodeCfg(rawCfg);
+          localStorage.setItem('hive_teacher_cfg', rawCfg);
+          return;
         } catch (e) {}
       }
-
-      const saved = loadSavedState();
-      if (saved.playback && saved.playback.videoId) {
-        document.getElementById('resumeNote').textContent =
-          `Last saved checkpoint: ${saved.playback.videoId} at ${formatSec(saved.playback.seconds)}`;
-      }
-
-      if (cfg.feedUrl) {
-        refreshQueue();
-      } else {
-        renderQueue();
+      const saved = localStorage.getItem('hive_teacher_cfg');
+      if (saved) {
+        try { cfg = decodeCfg(saved); } catch (e) {}
       }
     }
 
-    async function refreshQueue() {
-      const statusEl = document.getElementById('topStatus');
-      if (!cfg.feedUrl) {
-        statusEl.textContent = 'No feedUrl in config yet — open from the Add-on sidebar or paste config.';
-        return;
-      }
-      statusEl.textContent = 'Fetching sanitized queue...';
-      statusEl.className = 'status';
-
-      try {
-        const resp = await fetch(cfg.feedUrl);
-        const data = await resp.json();
-        queue = Array.isArray(data.approved) ? data.approved.slice() : [];
-        renderQueue();
-
-        const saved = loadSavedState();
-        if (!currentVideoId && saved.playback && saved.playback.videoId) {
-          const match = queue.find(t => t.videoId === saved.playback.videoId);
-          if (match) {
-            loadTrack(match, Number(saved.playback.seconds || 0), false);
+    function onYouTubeIframeAPIReady() {
+      ytReady = true;
+      ytPlayer = new YT.Player('ytPlayer', {
+        height: '100%',
+        width: '100%',
+        playerVars: { autoplay: 0, rel: 0, modestbranding: 1 },
+        events: {
+          onStateChange: (ev) => {
+            if (ev.data === YT.PlayerState.ENDED && currentVideoId) {
+              markTrackAction('mark_played', currentVideoId, true);
+            }
           }
         }
+      });
 
-        statusEl.textContent = `Queue updated (${queue.length} approved track(s)).`;
-      } catch (err) {
-        statusEl.textContent = 'Queue fetch error: ' + err.message;
-        statusEl.className = 'status err';
+      if (queue.length > 0 && !currentVideoId) {
+        selectTrack(queue[0].videoId, false);
       }
     }
 
-    function loadSampleQueue() {
-      queue = [
-        { videoId: 'dQw4w9WgXcQ', title: 'Sample Class Track 1', channel: 'Clean Channel', durationSec: 212, netScore: 5 },
-        { videoId: '5qap5aO4i9A', title: 'Focus Beats Loop', channel: 'Study Radio', durationSec: 240, netScore: 3 }
-      ];
-      renderQueue();
-      document.getElementById('topStatus').textContent = 'Loaded sample tracks for local player testing.';
+    function savePlaybackPos() {
+      if (!cfg || !cfg.resumePlayback || !ytReady || !ytPlayer || !currentVideoId) return;
+      try {
+        const t = Math.floor(ytPlayer.getCurrentTime() || 0);
+        if (t > 2) {
+          localStorage.setItem('hive_resume_state', JSON.stringify({ videoId: currentVideoId, time: t }));
+        }
+      } catch (e) {}
+    }
+    setInterval(savePlaybackPos, 5000);
+
+    function formatDuration(sec) {
+      const s = Math.max(0, Number(sec || 0));
+      const m = Math.floor(s / 60);
+      const rem = String(s % 60).padStart(2, '0');
+      return `${m}:${rem}`;
     }
 
     function renderQueue() {
-      const container = document.getElementById('queueContainer');
-      document.getElementById('queueCount').textContent = `${queue.length} song${queue.length === 1 ? '' : 's'}`;
+      const list = document.getElementById('queueList');
+      const countEl = document.getElementById('queueCount');
+      countEl.textContent = `${queue.length} track${queue.length === 1 ? '' : 's'}`;
 
-      if (!queue.length) {
-        container.innerHTML = '<div class="muted">No approved tracks in queue.</div>';
+      if (queue.length === 0) {
+        list.innerHTML = '<li class="empty">Queue is empty. Ask students to submit a track!</li>';
         return;
       }
 
-      container.innerHTML = queue.map((item, idx) => {
-        const isActive = item.videoId === currentVideoId;
+      list.innerHTML = queue.map((track, idx) => {
+        const isActive = track.videoId === currentVideoId;
         return `
-          <div class="queue-item ${isActive ? 'active' : ''}">
-            <div>
-              <div class="q-title">${escapeHtml(item.title)}</div>
-              <div class="q-meta">${escapeHtml(item.channel || '')} • ${formatSec(item.durationSec)}</div>
+          <li class="queue-item ${isActive ? 'active' : ''}" data-vid="${track.videoId}">
+            <div class="q-info">
+              <div class="q-title">${idx + 1}. ${escapeHtml(track.title)}</div>
+              <div class="q-meta">${escapeHtml(track.channel || 'YouTube')} &bull; ${formatDuration(track.durationSec)}</div>
             </div>
-            <div class="row">
-              <span class="score-pill">${Number(item.netScore || 0)} pts</span>
-              <button class="secondary" onclick="selectQueueIndex(${idx})">Play</button>
-            </div>
-          </div>
+            <span class="score-pill">${track.netScore >= 0 ? '+' : ''}${track.netScore}</span>
+            <button class="btn-ghost" type="button" onclick="selectTrack('${track.videoId}', true)">Play</button>
+          </li>
         `;
       }).join('');
     }
 
-    function selectQueueIndex(index) {
-      const track = queue[index];
+    function selectTrack(videoId, autoPlay) {
+      const track = queue.find(t => t.videoId === videoId);
       if (!track) return;
-      const startSec = getSavedPositionFor(track.videoId);
-      loadTrack(track, startSec, true);
-    }
 
-    function loadTrack(track, startSeconds = 0, autoplay = true) {
-      currentVideoId = track.videoId;
-      document.getElementById('nowPlayingTitle').textContent = track.title;
-      document.getElementById('nowPlayingMeta').textContent =
-        `${track.channel || 'YouTube'} • ${formatSec(track.durationSec)}${startSeconds > 0 ? ` • Resuming at ${formatSec(startSeconds)}` : ''}`;
-      document.getElementById('playedBtn').disabled = false;
-      document.getElementById('blockBtn').disabled = false;
-      document.getElementById('nextBtn').disabled = queue.length === 0;
-      renderQueue();
+      currentVideoId = videoId;
+      document.getElementById('nowTitle').textContent = track.title;
+      document.getElementById('nowMeta').textContent = `${track.channel || 'YouTube'} • ${formatDuration(track.durationSec)} • Score: ${track.netScore}`;
+      document.getElementById('markPlayedBtn').disabled = false;
+      document.getElementById('blockTrackBtn').disabled = false;
 
-      const payload = { videoId: track.videoId, startSeconds: Math.max(0, Math.floor(startSeconds)), autoplay };
-      if (!ytReady || !ytPlayer) {
-        pendingLoad = payload;
-        return;
-      }
-
-      if (autoplay) {
-        ytPlayer.loadVideoById({ videoId: payload.videoId, startSeconds: payload.startSeconds });
-      } else {
-        ytPlayer.cueVideoById({ videoId: payload.videoId, startSeconds: payload.startSeconds });
-      }
-    }
-
-    async function sendModerationToBridge(action, track) {
-      if (!cfg.formActionUrl || !cfg.entries || !cfg.entries.pin || !cfg.entries.action || !cfg.entries.videoId) {
-        return;
-      }
-      const params = new URLSearchParams();
-      params.append(cfg.entries.pin, cfg.hostKey || 'HOST');
-      params.append(cfg.entries.action, action);
-      params.append(cfg.entries.videoId, track.videoId);
-      if (cfg.entries.title && track.title) params.append(cfg.entries.title, track.title);
-
-      await fetch(cfg.formActionUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        body: params.toString()
-      });
-    }
-
-    async function markCurrentPlayed() {
-      const idx = queue.findIndex(t => t.videoId === currentVideoId);
-      if (idx === -1) return;
-      const track = queue[idx];
-
-      clearSavedPositionFor(track.videoId);
-      queue.splice(idx, 1);
-      appendLog(`PLAYED: ${track.title}`);
-      await sendModerationToBridge('mark_played', track);
-
-      if (queue.length > 0) {
-        const nextTrack = queue[Math.min(idx, queue.length - 1)];
-        loadTrack(nextTrack, getSavedPositionFor(nextTrack.videoId), true);
-      } else {
-        resetPlayerUI('Queue finished.');
-      }
-      renderQueue();
-    }
-
-    async function blockCurrentTrack() {
-      const idx = queue.findIndex(t => t.videoId === currentVideoId);
-      if (idx === -1) return;
-      const track = queue[idx];
-
-      clearSavedPositionFor(track.videoId);
-      queue.splice(idx, 1);
-      appendLog(`BLOCKED: ${track.title}`);
-      await sendModerationToBridge('block_track', track);
-
-      if (queue.length > 0) {
-        const nextTrack = queue[Math.min(idx, queue.length - 1)];
-        loadTrack(nextTrack, getSavedPositionFor(nextTrack.videoId), true);
-      } else {
-        resetPlayerUI('No remaining approved tracks.');
-      }
-      renderQueue();
-    }
-
-    function playNextInQueue() {
-      if (!queue.length) return;
-      const curIdx = queue.findIndex(t => t.videoId === currentVideoId);
-      const nextIdx = curIdx >= 0 ? (curIdx + 1) % queue.length : 0;
-      const nextTrack = queue[nextIdx];
-      loadTrack(nextTrack, getSavedPositionFor(nextTrack.videoId), true);
-    }
-
-    function resetPlayerUI(message) {
-      currentVideoId = '';
-      document.getElementById('nowPlayingTitle').textContent = message;
-      document.getElementById('nowPlayingMeta').textContent = 'Add or approve more songs to continue.';
-      document.getElementById('playedBtn').disabled = true;
-      document.getElementById('blockBtn').disabled = true;
-      document.getElementById('nextBtn').disabled = queue.length === 0;
-      if (ytPlayer && typeof ytPlayer.stopVideo === 'function') {
-        ytPlayer.stopVideo();
-      }
-    }
-
-    function appendLog(entry) {
-      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-      logs.unshift(`[${time}] ${entry}`);
-      logs = logs.slice(0, 12);
-      document.getElementById('actionLog').innerHTML =
-        logs.map(l => `<div class="log-line">${escapeHtml(l)}</div>`).join('');
-    }
-
-    function startPositionTicker() {
-      if (saveTimer) clearInterval(saveTimer);
-      saveTimer = setInterval(() => {
-        if (!ytPlayer || !currentVideoId || typeof ytPlayer.getCurrentTime !== 'function') return;
-        const stateCode = typeof ytPlayer.getPlayerState === 'function' ? ytPlayer.getPlayerState() : -1;
-        if (stateCode === YT.PlayerState.PLAYING) {
-          savePlaybackPosition(currentVideoId, ytPlayer.getCurrentTime());
-        }
-      }, 4000);
-    }
-
-    window.onYouTubeIframeAPIReady = function () {
-      ytPlayer = new YT.Player('ytPlayer', {
-        height: '100%',
-        width: '100%',
-        playerVars: { rel: 0, modestbranding: 1 },
-        events: {
-          onReady: () => {
-            ytReady = true;
-            startPositionTicker();
-            if (pendingLoad) {
-              const p = pendingLoad;
-              pendingLoad = null;
-              if (p.autoplay) {
-                ytPlayer.loadVideoById({ videoId: p.videoId, startSeconds: p.startSeconds });
-              } else {
-                ytPlayer.cueVideoById({ videoId: p.videoId, startSeconds: p.startSeconds });
-              }
-            }
-          },
-          onStateChange: (ev) => {
-            if (!currentVideoId) return;
-            if (ev.data === YT.PlayerState.PAUSED && typeof ytPlayer.getCurrentTime === 'function') {
-              savePlaybackPosition(currentVideoId, ytPlayer.getCurrentTime());
-            } else if (ev.data === YT.PlayerState.ENDED) {
-              clearSavedPositionFor(currentVideoId);
-              playNextInQueue();
-            }
+      let startSeconds = 0;
+      if (cfg && cfg.resumePlayback) {
+        try {
+          const saved = JSON.parse(localStorage.getItem('hive_resume_state') || '{}');
+          if (saved.videoId === videoId && saved.time > 2) {
+            startSeconds = saved.time;
           }
-        }
-      });
-    };
-
-    window.addEventListener('beforeunload', () => {
-      if (ytPlayer && currentVideoId && typeof ytPlayer.getCurrentTime === 'function') {
-        savePlaybackPosition(currentVideoId, ytPlayer.getCurrentTime());
+        } catch (e) {}
       }
-    });
 
-    function formatSec(sec) {
-      const s = Number(sec || 0);
-      const m = Math.floor(s / 60);
-      const rem = s % 60;
-      return `${m}:${String(rem).padStart(2, '0')}`;
+      if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+        if (autoPlay) {
+          ytPlayer.loadVideoById({ videoId, startSeconds });
+        } else {
+          ytPlayer.cueVideoById({ videoId, startSeconds });
+        }
+      }
+      renderQueue();
+    }
+
+    function submitHostAction(action, videoId) {
+      if (!cfg || !cfg.formActionUrl || !cfg.entries || !cfg.hostKey) {
+        alert('Host moderation requires hostKey from the Teacher Player link.');
+        return false;
+      }
+      const form = document.getElementById('hiveHostForm');
+      form.action = cfg.formActionUrl;
+      form.innerHTML = '';
+
+      const fields = {
+        [cfg.entries.pin]: cfg.hostKey,
+        [cfg.entries.action]: action,
+        [cfg.entries.videoId]: videoId
+      };
+      Object.entries(fields).forEach(([k, v]) => {
+        if (!k) return;
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = k;
+        input.value = String(v || '');
+        form.appendChild(input);
+      });
+      form.submit();
+      return true;
+    }
+
+    function markTrackAction(action, videoId, advanceNext) {
+      if (!submitHostAction(action, videoId)) return;
+
+      const idx = queue.findIndex(t => t.videoId === videoId);
+      queue = queue.filter(t => t.videoId !== videoId);
+      localStorage.removeItem('hive_resume_state');
+
+      if (advanceNext && queue.length > 0) {
+        const nextTrack = queue[Math.min(idx, queue.length - 1)];
+        selectTrack(nextTrack.videoId, true);
+      } else {
+        currentVideoId = null;
+        document.getElementById('nowTitle').textContent = 'No track selected';
+        document.getElementById('nowMeta').textContent = 'Track updated. Waiting for next selection.';
+        document.getElementById('markPlayedBtn').disabled = true;
+        document.getElementById('blockTrackBtn').disabled = true;
+      }
+      renderQueue();
+    }
+
+    async function fetchQueue() {
+      const badge = document.getElementById('syncBadge');
+      const statusText = document.getElementById('statusText');
+      if (!cfg || !cfg.feedUrl) {
+        badge.textContent = 'No Config';
+        badge.classList.add('offline');
+        statusText.textContent = 'Open from the Google Sheets sidebar or paste a config under Advanced.';
+        return;
+      }
+
+      try {
+        const resp = await fetch(cfg.feedUrl, { cache: 'no-store' });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        queue = Array.isArray(data.approved) ? data.approved : (Array.isArray(data) ? data : []);
+        localStorage.setItem('hive_cached_queue', JSON.stringify(queue));
+
+        badge.textContent = 'Live';
+        badge.classList.remove('offline');
+        statusText.textContent = `Synced ${new Date().toLocaleTimeString()}`;
+
+        renderQueue();
+        if (queue.length > 0 && !currentVideoId && ytReady) {
+          selectTrack(queue[0].videoId, false);
+        }
+      } catch (err) {
+        const cached = localStorage.getItem('hive_cached_queue');
+        if (cached && queue.length === 0) {
+          try { queue = JSON.parse(cached); } catch (e) {}
+          renderQueue();
+        }
+        badge.textContent = 'Cached';
+        badge.classList.add('offline');
+        statusText.textContent = `Using cached queue (${err.message})`;
+      }
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    const tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(tag);
+    document.getElementById('refreshBtn').addEventListener('click', fetchQueue);
+    document.getElementById('markPlayedBtn').addEventListener('click', () => {
+      if (currentVideoId) markTrackAction('mark_played', currentVideoId, true);
+    });
+    document.getElementById('blockTrackBtn').addEventListener('click', () => {
+      if (!currentVideoId) return;
+      const ok = window.confirm('Block this track permanently from the classroom queue?');
+      if (ok) markTrackAction('block_track', currentVideoId, true);
+    });
 
-    initFromQuery();
+    document.getElementById('copyStudentPortalBtn').addEventListener('click', async () => {
+      if (!cfg) return;
+      const publicCfg = Object.assign({}, cfg);
+      delete publicCfg.hostKey;
+      const studentUrl = `${window.location.origin}${window.location.pathname.replace(/teacher\.html$/i, 'student.html')}?mod=hive&cfg=${encodeURIComponent(encodeCfg(publicCfg))}`;
+      const btn = document.getElementById('copyStudentPortalBtn');
+      try {
+        await navigator.clipboard.writeText(studentUrl);
+      } catch (e) {
+        prompt('Copy student portal link:', studentUrl);
+        return;
+      }
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => (btn.textContent = orig), 2000);
+    });
+
+    document.getElementById('applyCfgBtn').addEventListener('click', () => {
+      const raw = document.getElementById('cfgOverrideInput').value.trim();
+      if (!raw) return;
+      try {
+        cfg = decodeCfg(raw);
+        localStorage.setItem('hive_teacher_cfg', raw);
+        fetchQueue();
+        alert('Config applied.');
+      } catch (e) {
+        alert('Invalid config string or JSON.');
+      }
+    });
+
+    loadInitialConfig();
+    fetchQueue();
+    pollTimer = setInterval(fetchQueue, 15000);
   </script>
 </body>
 </html>
